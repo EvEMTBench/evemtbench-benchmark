@@ -634,7 +634,7 @@ CLAIMS: list[Claim] = [
         hardware="any",
         verified_by=("freshness",),
         status="enforced",
-        paper_anchor="no aggregate score is defined",
+        paper_anchor="the reference evaluation reports no aggregate score",
         contribution=1,
     ),
     Claim(
@@ -981,7 +981,8 @@ CLAIMS: list[Claim] = [
         ),
         status="enforced",
         paper_anchor=(
-            "the benchmark implementation, reference baselines, and evaluation resources released"
+            "provides the reference splits, baseline implementations, evaluation scripts, "
+            "and reference results"
         ),
         contribution=3,
     ),

@@ -7,8 +7,9 @@ The **EvEMTBench dataset** (waveform recordings, labels, metadata, topology grap
 
 ## Dataset license: CC-BY-4.0
 
-The EvEMTBench dataset is released separately on FAUDataCloud (v0.1:
-<https://doi.org/10.48742/fau.abpd-r521>; see the README's *Dataset* section) under the
+The EvEMTBench Dataset is released separately (version v0.1, used by benchmark 1.x:
+<https://doi.org/10.48742/fau.abpd-r521>; the subsequent release EvEMTBench V1:
+<https://doi.org/10.48742/fau.3383-vd93>; see the README's *Dataset* section) under the
 **Creative Commons Attribution 4.0 International (CC-BY-4.0)** license; the dataset's own
 landing page is authoritative. When you use the dataset, cite it per the dataset DOI and
 this repository's [`CITATION.cff`](../CITATION.cff).

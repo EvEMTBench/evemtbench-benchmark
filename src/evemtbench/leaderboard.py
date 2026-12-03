@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import re
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
@@ -115,14 +116,51 @@ def _row_source(doc: dict, path: Path) -> str | None:
     return None
 
 
+_VERSION_DIR = re.compile(r"^(\d+)\.\d+\.\d+$")
+
+
+def _results_line(version: object) -> str | None:
+    """The major version (results line) of a benchmark version string, or None if unparseable."""
+    head = str(version).split(".", 1)[0]
+    return head if head.isdigit() else None
+
+
+def _result_files(outputs_dir: str | Path) -> list[Path]:
+    """Every ``result.json`` under ``outputs_dir``, skipping the top-level ``<version>/`` trees of
+    another results line: 1.x and 2.0.0 share one results tree (``SHARED_OUT``), and a view must
+    never walk, let alone show, the other line's cells."""
+    root = Path(outputs_dir)
+    if not root.is_dir():
+        return []
+    active = _results_line(BENCHMARK_VERSION)
+    files: list[Path] = []
+    for child in root.iterdir():
+        if child.is_dir():
+            m = _VERSION_DIR.match(child.name)
+            if m and m.group(1) != active:
+                continue
+            files.extend(child.rglob("result.json"))
+        elif child.name == "result.json":
+            files.append(child)
+    return sorted(files)
+
+
 def scan_results(outputs_dir: str | Path) -> list[Row]:
     """Parse every ``result.json`` under ``outputs_dir`` into a Row (keyed by its own fields,
-    so it is robust to directory layout)."""
+    so it is robust to directory layout). Only results of the active results line (the major of
+    ``BENCHMARK_VERSION``) are read: a ``<version>/`` tree or a document whose
+    ``benchmark_version`` (a release version ``X.Y.Z``) belongs to another line is skipped, so the
+    1.x views and the 2.0.0 views stay apart although both lines write to one shared tree. A
+    document without a release version (none, or a ``-dev`` label) is kept."""
+    active = _results_line(BENCHMARK_VERSION)
     rows: list[Row] = []
-    for p in sorted(Path(outputs_dir).rglob("result.json")):
+    for p in _result_files(outputs_dir):
         try:
             doc = json.loads(p.read_text())
         except (OSError, json.JSONDecodeError):
+            continue
+        m = _VERSION_DIR.match(str(doc.get("benchmark_version", "")))
+        if m and m.group(1) != active:
             continue
         agg = doc.get("aggregate", {})
         metrics = {k: v for k, v in agg.items() if isinstance(v, dict)}

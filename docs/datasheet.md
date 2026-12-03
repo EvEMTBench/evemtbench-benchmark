@@ -15,10 +15,12 @@ documents how the benchmark uses it and its known limitations.
 
 ## Identity
 
-- **Dataset v0.1** — the data behind every published benchmark 1.x result. DOI
-  [10.48742/fau.abpd-r521](https://doi.org/10.48742/fau.abpd-r521).
-- **Dataset V1** — the new release, DOI
+- **EvEMTBench Dataset v0.1** — the data behind every published benchmark 1.x result (CC BY 4.0).
+  DOI [10.48742/fau.abpd-r521](https://doi.org/10.48742/fau.abpd-r521).
+- **EvEMTBench V1** — the subsequent dataset release, DOI
   [10.48742/fau.3383-vd93](https://doi.org/10.48742/fau.3383-vd93). Benchmark 1.x does not use it.
+- **Dataset-generation code** — archived separately, DOI
+  [10.5281/zenodo.21624649](https://doi.org/10.5281/zenodo.21624649).
 
 ## Motivation
 ML for power-system protection lacks shared datasets and reproducible evaluation. EvEMTBench

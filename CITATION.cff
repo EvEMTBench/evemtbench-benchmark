@@ -95,9 +95,9 @@ references:
     doi: "10.48742/fau.abpd-r521"
     url: "https://doi.org/10.48742/fau.abpd-r521"
     notes: >-
-      The dataset version all benchmark 1.x results use (CC-BY-4.0).
-      The later release EvEMTBench V1
-      (doi:10.48742/fau.3383-vd93) is not used by benchmark 1.x.
+      Version v0.1 of the EvEMTBench Dataset, used by all benchmark 1.x results (CC BY 4.0).
+      The subsequent dataset release, EvEMTBench V1
+      (doi:10.48742/fau.3383-vd93), is not used by benchmark 1.x.
   - type: article
     title: "A simulation based dataset of faults and events for machine learning in power systems"
     authors:
@@ -141,4 +141,4 @@ references:
     year: 2026
     doi: "10.5281/zenodo.21624649"
     url: "https://doi.org/10.5281/zenodo.21624649"
-    notes: "The PowerFactory data-generation code of the dataset (concept DOI)."
+    notes: "The PowerFactory dataset-generation code (concept DOI)."

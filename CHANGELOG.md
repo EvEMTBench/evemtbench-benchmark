@@ -8,6 +8,11 @@ comparable across versions.
 - **Zenodo archive.** Release v1.3.0 is archived on Zenodo: version DOI `10.5281/zenodo.24463496`, concept DOI
   `10.5281/zenodo.24463495`. `CITATION.cff` (`doi`, `identifiers`), the README (badge, citation text and a
   `@software` entry), `pyproject.toml` and `reproduce/README.md` name it.
+- **Dataset naming as published.** The README, the datasheet, `CITATION.cff` and the data license use the
+  names of the paper's Data and Code availability statements: version v0.1 of the EvEMTBench Dataset
+  (`10.48742/fau.abpd-r521`, used by 1.x), the subsequent dataset release EvEMTBench V1
+  (`10.48742/fau.3383-vd93`), the dataset-generation code (`10.5281/zenodo.21624649`), and release
+  `v1.3.0` (`10.5281/zenodo.24463496`) as the reference splits, baselines, evaluation scripts and results.
 - **SI table typesetting.** The column rules of the EC class-support table (SI Table S20) sit over the
   grid columns, and the caption of the FC result table (SI Table S2) uses the short acronym form, as
   in the manuscript. No number changes.

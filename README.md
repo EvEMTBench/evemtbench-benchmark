@@ -42,18 +42,22 @@ Command-line tools: `evemtbench-evaluate`, `evemtbench-run`, `evemtbench-splits`
 
 ## Dataset
 
-The published results use **EvEMTBench dataset v0.1** (CC-BY-4.0),
-<https://doi.org/10.48742/fau.abpd-r521>, on FAUDataCloud.
-The newer dataset **V1**
-(`10.48742/fau.3383-vd93`) is not used by benchmark 1.x. The data-generation code is archived at
-<https://doi.org/10.5281/zenodo.21624649>.
+The published results use **version v0.1 of the EvEMTBench Dataset**, available under the CC BY 4.0
+license at <https://doi.org/10.48742/fau.abpd-r521>. The subsequent dataset release, **EvEMTBench V1**,
+is available at <https://doi.org/10.48742/fau.3383-vd93>; benchmark 1.x does not use it. The
+dataset-generation code is archived separately at <https://doi.org/10.5281/zenodo.21624649>.
 
-The dataset holds the raw simulation exports. The benchmark reads windowed partitions; the tool that
-builds them is not public yet. Until it is, build windows to the contract in
-`src/evemtbench/contract/`: the loader rejects partitions that do not match it, and
-`python -m evemtbench.data.input_digests --verify` checks them against the reference digests
-(manifest, label and channel-descriptor files byte for byte; `--deep` also hashes the waveform
-arrays where a pin is committed).
+The dataset holds the raw simulation exports. The benchmark reads windowed partitions; the public
+windowing tool is
+[GridWaveforms](https://github.com/julianoelhaf/GridWaveforms/blob/b47050c6e74b8ece858a821770b7f637ab5e3b62/docs/guide.md)
+(pre-release 0.3.0rc6, commit `b47050c6`). EvEMTBench does not import it: it reads prepared
+partitions with its own loader and checks them against its published window contract in
+`src/evemtbench/contract/` (benchmark 1.x: contract 1.0.0). The loader rejects partitions that do
+not match the contract, and `python -m evemtbench.data.input_digests --verify` checks them against
+the reference digests (manifest, label and channel-descriptor files byte for byte; `--deep` also
+hashes the waveform arrays where a pin is committed). The digests pin the partitions behind the
+published results; they are not a claim that rebuilding windows from the raw exports with
+GridWaveforms reproduces those bytes.
 Layout: [docs/DATA_LAYOUT.md](docs/DATA_LAYOUT.md); provenance: [docs/datasheet.md](docs/datasheet.md).
 
 ## Grids and protocols
@@ -127,10 +131,12 @@ submission, versioning, known issues.
 
 ## License and citation
 
-Code: MIT ([LICENSE](LICENSE)). Dataset: CC-BY-4.0 ([LICENSES/DATA-LICENSE.md](LICENSES/DATA-LICENSE.md)).
-Release v1.3.0 is archived on Zenodo: <https://doi.org/10.5281/zenodo.24463496> (version DOI; all versions:
-<https://doi.org/10.5281/zenodo.24463495>). Please cite the paper and the dataset, and the software archive when you
-use the code; identifiers are in [CITATION.cff](CITATION.cff).
+The EvEMTBench Benchmark implementation is available under the MIT License ([LICENSE](LICENSE)); the
+dataset is CC BY 4.0 ([LICENSES/DATA-LICENSE.md](LICENSES/DATA-LICENSE.md)). Release `v1.3.0`, archived at
+<https://doi.org/10.5281/zenodo.24463496> (version DOI; all versions:
+<https://doi.org/10.5281/zenodo.24463495>), provides the reference splits, baseline implementations,
+evaluation scripts, and reference results accompanying the paper. Please cite the paper and the dataset,
+and the software archive when you use the code; identifiers are in [CITATION.cff](CITATION.cff).
 
 ```bibtex
 @misc{oelhaf_evemtbench_2026,

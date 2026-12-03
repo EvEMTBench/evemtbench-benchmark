@@ -89,6 +89,38 @@ def test_explicit_pretrain_grid_field_wins_over_the_path(tmp_path):
     assert row.source == "template_345kv"
 
 
+def test_scan_reads_only_the_active_results_line(tmp_path):
+    """1.x and 2.0.0 write to one shared results tree; each line's views read only their own
+    trees and documents (GitLab #72): another line's ``<version>/`` tree is skipped unread, and a
+    stray document of the other line elsewhere is dropped by its ``benchmark_version``."""
+    from evemtbench.version import BENCHMARK_VERSION
+
+    active = BENCHMARK_VERSION.split(".", 1)[0]
+    other = "2" if active == "1" else "1"
+
+    def doc(version, baseline):
+        return {
+            "task": "fault_detection_local",
+            "protocol": "held_out",
+            "grid": "double_line",
+            "baseline": baseline,
+            "test_set": "test",
+            "benchmark_version": version,
+            "seeds": [0],
+            "aggregate": {"balanced_accuracy": {"mean": 0.9, "std": 0.0}},
+        }
+
+    for version, baseline in ((f"{active}.9.0", "mine"), (f"{other}.0.0", "theirs")):
+        d = tmp_path / version / "fault_detection_local" / "held_out" / "double_line" / baseline
+        d.mkdir(parents=True)
+        (d / "result.json").write_text(json.dumps(doc(version, baseline)))
+    stray = tmp_path / "misc" / "x"
+    stray.mkdir(parents=True)
+    (stray / "result.json").write_text(json.dumps(doc(f"{other}.0.0", "stray")))
+
+    assert [r.baseline for r in scan_results(tmp_path)] == ["mine"]
+
+
 def test_scan_and_rank(tmp_path):
     _write_result(tmp_path, "fault_detection_local", "in_grid", "double_line", "majority", 0.50)
     _write_result(tmp_path, "fault_detection_local", "in_grid", "double_line", "random_forest", 0.9)
