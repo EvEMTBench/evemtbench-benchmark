@@ -1,6 +1,7 @@
 # EvEMTBench Benchmark
 
 [![ci](https://github.com/EvEMTBench/evemtbench-benchmark/actions/workflows/ci.yml/badge.svg)](https://github.com/EvEMTBench/evemtbench-benchmark/actions/workflows/ci.yml)
+[![paper](https://img.shields.io/badge/paper-Sci.%20Rep.%20(accepted)-blue)](https://doi.org/10.1038/s41598-026-83698-7)
 [![arXiv](https://img.shields.io/badge/arXiv-2609.28149-b31b1b)](https://arxiv.org/abs/2609.28149)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24463496-blue)](https://doi.org/10.5281/zenodo.24463496)
 ![benchmark v1.3.0](https://img.shields.io/badge/benchmark-v1.3.0-blue)
@@ -13,7 +14,9 @@ dataset provides the data; this repository defines how it is used: tasks, protoc
 leakage checks, metrics and baselines.
 
 **Paper:** J. Oelhaf, G. Kordowich, C. Bergler, A. Maier, J. Jäger, S. Bayer, *EvEMTBench: An Open
-Benchmark for Machine Learning in Power System Protection*, arXiv:2609.28149 (2026).
+Benchmark for Machine Learning in Power System Protection*, Scientific Reports (2026, accepted;
+the DOI resolves once the article is published),
+[doi:10.1038/s41598-026-83698-7](https://doi.org/10.1038/s41598-026-83698-7); preprint arXiv:2609.28149.
 
 **Results (v1.3.0):** [RESULTS.md](RESULTS.md) ·
 [leaderboard](https://evemtbench.github.io/evemtbench-benchmark/leaderboard.html) ·
@@ -139,16 +142,15 @@ evaluation scripts, and reference results accompanying the paper. Please cite th
 and the software archive when you use the code; identifiers are in [CITATION.cff](CITATION.cff).
 
 ```bibtex
-@misc{oelhaf_evemtbench_2026,
-  title         = {{EvEMTBench}: An Open Benchmark for Machine Learning in Power System Protection},
-  author        = {Oelhaf, Julian and Kordowich, Georg and Bergler, Christian and Maier, Andreas
-                   and J{\"a}ger, Johann and Bayer, Siming},
-  year          = {2026},
-  eprint        = {2609.28149},
-  archivePrefix = {arXiv},
-  primaryClass  = {eess.SY},
-  doi           = {10.48550/arXiv.2609.28149},
-  url           = {https://arxiv.org/abs/2609.28149}
+@article{oelhaf_evemtbench_2026,
+  title   = {{EvEMTBench}: An Open Benchmark for Machine Learning in Power System Protection},
+  author  = {Oelhaf, Julian and Kordowich, Georg and Bergler, Christian and Maier, Andreas
+             and J{\"a}ger, Johann and Bayer, Siming},
+  journal = {Scientific Reports},
+  year    = {2026},
+  doi     = {10.1038/s41598-026-83698-7},
+  url     = {https://doi.org/10.1038/s41598-026-83698-7},
+  note    = {Accepted; the DOI resolves once the article is published}
 }
 
 @software{oelhaf_evemtbench_benchmark_v130_2026,

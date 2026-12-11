@@ -6,7 +6,8 @@ assets go to the *auxiliary overlay* (separate root) or `outputs/`.
 
 **Where the windows come from.** The published results use dataset **v0.1** ([datasheet.md](datasheet.md#identity)). Its download (FAUDataCloud) contains the producer's
 raw simulation exports (`raw/`); the `windows/` partitions below are produced from them by the
-producer pipeline, which is not public yet (release planned). A third-party windowing must
+producer pipeline. The public windowing tool is GridWaveforms (see *Dataset* in the
+[README](../README.md#dataset)). Any windowing, GridWaveforms included, must
 satisfy the pinned contract in `src/evemtbench/contract/`: `load_windows` verifies each manifest
 against it, and `python -m evemtbench.data.input_digests --verify` checks the partitions against
 the committed reference digests.

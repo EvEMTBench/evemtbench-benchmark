@@ -63,14 +63,17 @@ preferred-citation:
     - family-names: Bayer
       given-names: Siming
   year: 2026
-  month: 9
-  journal: "arXiv preprint"
-  doi: "10.48550/arXiv.2609.28149"
-  url: "https://arxiv.org/abs/2609.28149"
+  journal: "Scientific Reports"
+  doi: "10.1038/s41598-026-83698-7"
+  url: "https://doi.org/10.1038/s41598-026-83698-7"
+  notes: "Accepted; the DOI resolves once the article is published."
   identifiers:
-    - type: other
-      value: "arXiv:2609.28149"
-      description: "arXiv identifier"
+    - type: doi
+      value: "10.1038/s41598-026-83698-7"
+      description: "The article in Scientific Reports (accepted; the DOI resolves once it is published)."
+    - type: doi
+      value: "10.48550/arXiv.2609.28149"
+      description: "The preprint (arXiv:2609.28149)."
 references:
   - type: data
     title: "EvEMTBench v0.1: A simulation based dataset of faults and events for machine learning in power systems"

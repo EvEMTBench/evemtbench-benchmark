@@ -19,9 +19,9 @@ export EVEMTBENCH_DATA_ROOT=/path/to/EvEMTBench   # contains benchmark/ adapt_gr
 ```
 
 The root must hold the **windowed** partitions ([DATA_LAYOUT.md](DATA_LAYOUT.md)). The public
-download currently contains only the raw simulation exports, and the producer windowing pipeline
-is not public yet — see the note under *Dataset* in the [README](../README.md#dataset) for how to
-build and verify windows against the pinned contract.
+download contains only the raw simulation exports; the public windowing tool is GridWaveforms —
+see the note under *Dataset* in the [README](../README.md#dataset) for how to build windows and
+verify them against the pinned contract.
 
 ## Try it without the dataset
 
